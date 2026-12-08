@@ -1,0 +1,1 @@
+window.CHANNEL=[{file:'cl-01',sec:30.113},{file:'cl-02',sec:59.393},{file:'cl-03',sec:26.777},{file:'cl-04',sec:12.93},{file:'cl-05',sec:7.174},{file:'cl-06',sec:12.93},{file:'cl-07',sec:11.011},{file:'cl-11',sec:11.136}];
