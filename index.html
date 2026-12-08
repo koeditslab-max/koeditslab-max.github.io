@@ -40,16 +40,13 @@ section{padding:0 20px}
 main{max-width:1280px;margin:auto;padding:0 8px}
 .mq{position:relative;overflow:hidden;padding:14px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
 .mqs{max-width:none;padding:0}
-.rw{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.rw::-webkit-scrollbar{display:none}
-.tk{display:flex;width:max-content;animation:mq 70s linear infinite}
-.rw.rev .tk{animation-direction:reverse}
-.rw:hover .tk{animation-play-state:paused}
-@keyframes mq{to{transform:translateX(-50%)}}
+.rw{overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.rw.drag{cursor:grabbing}
+.tk{display:flex;width:max-content;will-change:transform}
+.tile,.tile video{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
 .mqs .tile{flex:0 0 auto;width:230px;margin-right:14px;border-radius:18px;transition:transform .25s}
 .tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .tile.hv{transform:scale(1.07);z-index:2}
-@media(hover:none){.tk{animation:none}}
 @media(prefers-reduced-motion:reduce){.tk{animation:none}}
 .tile{position:relative;aspect-ratio:9/16;border:0;padding:0;border-radius:12px;overflow:hidden;background:#22232f;cursor:pointer}
 .tile img{width:100%;height:100%;object-fit:cover;display:block}
@@ -144,19 +141,47 @@ const used=new Set(list);C.concat(S).forEach(w=>{if(!used.has(w))list.push(w)});
 const layer=document.getElementById('layer'),vid=layer.querySelector('video');
 let cur=0;
 const tks=[...document.querySelectorAll('.tk')];
-tks.forEach((tk,r)=>{const mine=list.map((w,i)=>[w,i]).filter(x=>x[1]%2===r);
-[0,1].forEach(k=>mine.forEach(([w,i])=>{const b=document.createElement('button');b.className='tile';b.type='button';b.setAttribute('aria-label','영상 '+(i+1)+' 재생');
+const rows=[];
+tks.forEach((tk,r)=>{const mine=list.map((w,i)=>[w,i]).filter(x=>x[1]%2===r);const rw=tk.parentNode;
+const mk=(w,i,k)=>{const b=document.createElement('button');b.className='tile';b.type='button';b.draggable=false;b.setAttribute('aria-label','영상 '+(i+1)+' 재생');
 b.style.backgroundImage='url(works/'+w.file+'.jpg)';b.style.backgroundSize='cover';
 if(k)b.setAttribute('aria-hidden','true'),b.tabIndex=-1;
 const p=document.createElement('i');b.append(p);b.onclick=()=>show(i);
 let pv=null;
-b.addEventListener('mouseenter',()=>{if(!matchMedia('(hover:hover)').matches)return;b.classList.add('hv');pv=document.createElement('video');pv.muted=true;pv.loop=true;pv.playsInline=true;pv.src='works/'+w.file+'.mp4';b.insertBefore(pv,p);pv.play().catch(()=>{});});
-b.addEventListener('mouseleave',()=>{b.classList.remove('hv');if(pv){pv.pause();pv.remove();pv=null;}});
-tk.append(b);}));
-const rw=tk.parentNode;
-rw.addEventListener('scroll',()=>{const h=tk.scrollWidth/2;if(rw.scrollLeft>=h)rw.scrollLeft-=h;else if(rw.scrollLeft<=0)rw.scrollLeft+=h;},{passive:true});
-if(matchMedia('(hover:none)').matches)requestAnimationFrame(()=>{rw.scrollLeft=tk.scrollWidth/4;});
+b.addEventListener('mouseenter',()=>{if(!matchMedia('(hover:hover)').matches)return;R.hov=true;b.classList.add('hv');pv=document.createElement('video');pv.draggable=false;pv.muted=true;pv.loop=true;pv.playsInline=true;pv.src='works/'+w.file+'.mp4';b.insertBefore(pv,p);pv.play().catch(()=>{});});
+b.addEventListener('mouseleave',()=>{R.hov=false;b.classList.remove('hv');if(pv){pv.pause();pv.remove();pv=null;}});
+return b;};
+const R={x:0,W:1,dir:r?1:-1,hov:false,f:1,vel:0,drag:false,resume:0};rows.push(R);
+function build(){tk.textContent='';const base=[];mine.forEach(([w,i])=>{const b=mk(w,i,0);tk.append(b);base.push(b);});
+R.W=tk.scrollWidth||1;const n=Math.max(2,Math.ceil(2*rw.clientWidth/R.W)+1);
+for(let k=1;k<n;k++)mine.forEach(([w,i])=>tk.append(mk(w,i,1)));
+R.W=base.length?base[base.length-1].offsetLeft+base[base.length-1].offsetWidth+parseFloat(getComputedStyle(base[0]).marginRight||0)-base[0].offsetLeft:R.W;
+R.x=wrap(R.x,R.W);}
+function wrap(x,W){x%=W;return x>0?x-W:x;}
+R.wrap=wrap;R.tk=tk;R.build=build;build();
+// 드래그/스와이프 (Pointer Events)
+let sx=0,sx0=0,moved=false,lt=0,lx=0,pid=null;
+rw.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;pid=e.pointerId;sx=lx=e.clientX;sx0=R.x;moved=false;R.drag=true;R.vel=0;lt=performance.now();R.resume=0;});
+rw.addEventListener('pointermove',e=>{if(!R.drag||e.pointerId!==pid)return;const dx=e.clientX-sx;
+if(!moved&&Math.abs(dx)>=5){moved=true;rw.classList.add('drag');try{rw.setPointerCapture(pid)}catch(_){}}
+if(moved){R.x=wrap(sx0+dx,R.W);const t=performance.now(),dt=Math.max(1,t-lt);R.vel=R.vel*.6+((e.clientX-lx)/dt*1000)*.4;lt=t;lx=e.clientX;}});
+const end=e=>{if(!R.drag||(e&&e.pointerId!==pid))return;R.drag=false;rw.classList.remove('drag');if(moved){R.resume=performance.now()+1500;if(performance.now()-lt>80)R.vel=0;}try{rw.releasePointerCapture(pid)}catch(_){}pid=null;};
+rw.addEventListener('pointerup',end);rw.addEventListener('pointercancel',end);
+rw.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false;}},true);
+rw.addEventListener('dragstart',e=>e.preventDefault());
+rw.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();R.x=wrap(R.x-e.deltaX,R.W);R.vel=0;R.resume=performance.now()+1500;}},{passive:false});
 });
+let pt=0;
+function tick(t){const dt=Math.min(.05,(t-(pt||t))/1000);pt=t;
+rows.forEach(R=>{const base=R.W/70*1.5; // 한 세트 70초 → 약 1.5배 속도
+R.f+=((R.hov?.3:1)-R.f)*Math.min(1,dt*6);
+if(R.drag){}
+else if(Math.abs(R.vel)>8){R.x+=R.vel*dt;R.vel*=Math.exp(-dt*3.5);}
+else{R.vel=0;if(t>=R.resume)R.x+=R.dir*base*R.f*dt;}
+R.x=R.wrap(R.x,R.W);R.tk.style.transform='translate3d('+R.x+'px,0,0)';});
+requestAnimationFrame(tick);}
+requestAnimationFrame(tick);
+let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>rows.forEach(R=>R.build()),200);});
 function show(i){cur=(i+list.length)%list.length;const f='works/'+list[cur].file;vid.poster=f+'.jpg';vid.src=f+'.mp4';vid.muted=false;vid.volume=1;layer.classList.add('on');document.body.classList.add('open');vid.play().catch(()=>{});}
 function hide(){layer.classList.remove('on');document.body.classList.remove('open');vid.pause();vid.removeAttribute('src');vid.load();}
 layer.addEventListener('click',e=>{if(e.target===layer)hide();});
