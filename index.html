@@ -105,28 +105,32 @@ h2 em{font-style:normal;color:#6c63ff;padding:0 .02em}h1,h2,h3,p{word-break:keep
 .tile{background:#22232f center/cover no-repeat}
 .tile img{display:none}
 @media(max-width:700px){.pts{grid-template-columns:1fr;gap:40px;text-align:center}.big h2{letter-spacing:-2px}}
+#go{position:fixed;right:20px;bottom:20px;z-index:6;background:#6c63ff;color:#fff;border:0;border-radius:99px;padding:13px 22px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;box-shadow:0 6px 20px #6c63ff66,0 2px 8px #0006;transition:opacity .35s,transform .35s}
+#go.off{opacity:0;transform:translateY(12px);pointer-events:none}
+@media(max-width:700px){#go{right:14px;bottom:14px;padding:10px 16px;font-size:13px}}
 </style></head><body>
 <div id="bgfx"><i></i><i></i><i></i></div><button id="tg" type="button">배경: 빛 번짐</button>
-<section class="ov rv"><p class="lab">Overview</p><h2>안녕하세요,<br><em>짧은 영상</em>을 편집하고 있어요.</h2><p class="sub">쇼핑·정보·이야기까지, 쇼츠와 릴스를 만듭니다.<br>아래 작업물을 보시고 결이 맞는지 먼저 판단해 주세요.</p></section>
+<button id="go" type="button" aria-label="Portfolio로 이동">Portfolio ↓</button>
+<section class="ov rv"><p class="lab">Overview</p><h2>안녕하세요,<br><em>짧은 영상</em>을 편집하고 있어요.</h2><p class="sub">쇼핑·정보·이야기까지, 쇼츠와 릴스를 요청에 맞춰 만듭니다.<br>아래 작업물을 보시고 결이 맞는지 먼저 판단해 주세요.</p></section>
 <div class="line a"></div>
 <section class="bg"><p class="lab rv">About</p><h2 class="rv">하나의 영상이 된 이야기</h2>
 <div class="panels">
-<div class="pn"><video src="works/panel-1.mp4" poster="works/panel-1.jpg" muted autoplay loop playsinline preload="auto"></video><span class="chip">상품 · 정보</span><b>짧은 시간에<br>핵심만 담은<br>상품 영상</b></div>
-<div class="pn"><video src="works/panel-2.mp4" poster="works/panel-2.jpg" muted autoplay loop playsinline preload="auto"></video><span class="chip">스토리</span><b>장면마다<br>이야기가 이어지는<br>한 편의 흐름</b></div>
-<div class="pn"><video src="works/panel-3.mp4" poster="works/panel-3.jpg" muted autoplay loop playsinline preload="auto"></video><span class="chip">채널 영상</span><b>꾸준히 올리는<br>일정한 템포와<br>분위기</b></div>
+<div class="pn"><video src="works/panel-1.mp4" poster="works/panel-1.jpg" muted autoplay loop playsinline preload="auto"></video><span class="chip">상품 · 정보</span><b>원하신 핵심만<br>짧게 담은<br>상품 영상</b></div>
+<div class="pn"><video src="works/panel-2.mp4" poster="works/panel-2.jpg" muted autoplay loop playsinline preload="auto"></video><span class="chip">스토리</span><b>요청하신 이야기가<br>자연스럽게 이어지는<br>한 편의 흐름</b></div>
+<div class="pn"><video src="works/panel-3.mp4" poster="works/panel-3.jpg" muted autoplay loop playsinline preload="auto"></video><span class="chip">채널 영상</span><b>채널 분위기에<br>맞춘 일정한<br>템포와 톤</b></div>
 </div></section>
 <div class="line"></div>
 <section class="st"><p class="lab w rv">Points</p><h2 class="rv">함께 일할 때,<br><em>이렇게</em> 합니다</h2>
 <div class="pts">
 <div class="rv"><h3>작업물로 <em>결</em>을 먼저</h3><p>영상을 보시고 결이 맞는지 판단해 주세요.</p></div>
 <div class="rv"><h3>약속한 <em>날짜</em>에 납품</h3><p>일정이 빠듯하면 미리 말씀드립니다.</p></div>
-<div class="rv"><h3><em>수정</em>은 빠르게 반영</h3><p>요청은 한 번에 정리해 바로 맞춥니다.</p></div>
-<div class="rv"><h3><em>레퍼런스</em>를 먼저 듣고</h3><p>원하는 느낌을 듣고 나서 시작합니다.</p></div>
+<div class="rv"><h3><em>수정</em>은 빠르게 반영</h3><p>요청 사항은 꼼꼼히 정리해 바로 맞춥니다.</p></div>
+<div class="rv"><h3><em>레퍼런스</em>를 먼저 듣고</h3><p>원하는 느낌과 채널 톤을 듣고 시작합니다.</p></div>
 </div></section>
-<section class="big"><h2 class="rv">첫 장면에서<br><em>멈추게.</em></h2></section>
-<p class="sub rv" style="margin:0 0 20px">컷·자막·효과까지 Final Cut Pro로 직접 마무리합니다.</p>
+<section class="big"><h2 class="rv">첫 장면에서<br><em>멈추게</em></h2></section>
+<p class="sub rv" style="margin:0 0 20px">채널 톤에 맞춰 컷과 자막을 정리합니다.</p>
 <div class="line"></div>
-<section class="pf"><p class="lab rv">Portfolio</p><h2 class="rv">직접 만든 영상들</h2><main class="mqs"><div class="mq"><div class="rw"><div class="tk"></div></div></div><div class="mq"><div class="rw rev"><div class="tk"></div></div></div></main></section>
+<section class="pf" id="pf"><p class="lab rv">Portfolio</p><h2 class="rv">요청에 맞춰 만든 영상들</h2><main class="mqs"><div class="mq"><div class="rw"><div class="tk"></div></div></div><div class="mq"><div class="rw rev"><div class="tk"></div></div></div></main></section>
 <footer><a href="mailto:koeditslab@gmail.com">koeditslab@gmail.com</a></footer>
 <div id="layer" aria-modal="true" role="dialog" aria-label="영상 재생"><button class="x" aria-label="닫기">×</button><button class="nav prev" aria-label="이전">‹</button><video playsinline controls></video><button class="nav next" aria-label="다음">›</button></div>
 <script src="works/works.js"></script>
@@ -203,6 +207,9 @@ const lines=[...document.querySelectorAll('.line')];
 lines.forEach(l=>{l.innerHTML='<svg><line x1="1" y1="0" x2="1" y2="100%" stroke="#6c63ff" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round" pathLength="100"/></svg>'});
 function up(){const h=innerHeight;lines.forEach(l=>{const r=l.getBoundingClientRect();let p=headless?1:(h*.85-r.top)/(r.height+h*.25);p=Math.max(0,Math.min(1,p));l.firstChild.firstChild.style.clipPath='inset(0 0 '+(100-p*100)+'% 0)';l.style.setProperty('--d',p>.98?1:0)})}
 addEventListener('scroll',up,{passive:true});addEventListener('resize',up);up();
+const go=document.getElementById('go'),pf=document.getElementById('pf');
+go.onclick=()=>pf.scrollIntoView({behavior:'smooth',block:'start'});
+if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>go.classList.toggle('off',e.isIntersecting))).observe(pf);
 document.querySelectorAll('.pn video').forEach(v=>{v.muted=true;v.play().catch(()=>{})});
 })();
 </script>
