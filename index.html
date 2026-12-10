@@ -145,7 +145,7 @@ h2 em{font-style:normal;color:#6c63ff;padding:0 .02em}h1,h2,h3,p{word-break:keep
 (()=>{'use strict';
 const S=(window.WORKS||[]),C=(window.CHANNEL||[]);
 // 쇼츠 s, 채널 c 를 섞어 배치 (같은 쇼핑 쇼츠 s0~s2는 멀리 떨어뜨림)
-C.forEach(w=>{w.cat=w.cat||'브이로그·채널 운영'});
+C.forEach(w=>{w.cat=w.cat||'해외 짜집기'});
 const pat=['c0','s0','s6','c1','c2','s3','c3','s7','s1','c4','s4','c5','c6','s2','s5','c7','c8','c9','c10','c11'];
 let list=pat.map(k=>(k[0]==='s'?S:C)[+k.slice(1)]).filter(Boolean);
 const used=new Set(list);C.concat(S).forEach(w=>{if(!used.has(w))list.push(w)});
@@ -196,7 +196,7 @@ requestAnimationFrame(tick);}
 requestAnimationFrame(tick);
 let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>rows.forEach(R=>R.build()),200);});
 // 카테고리 버튼
-const ORDER=['쇼핑·제품 리뷰','연예인·예능 하이라이트','정보·랭킹','썰·스토리','브이로그·채널 운영'];
+const ORDER=['쇼핑·제품 리뷰','연예인·예능 하이라이트','정보·랭킹','썰·스토리','해외 짜집기'];
 const cats=[...new Set(ALL.map(w=>w.cat))].sort((a,b)=>{const x=ORDER.indexOf(a),y=ORDER.indexOf(b);return(x<0?99:x)-(y<0?99:y)});
 const bar=document.querySelector('.cats');
 ['전체'].concat(cats).forEach((c,k)=>{const n=k?ALL.filter(w=>w.cat===c).length:ALL.length;const bt=document.createElement('button');bt.type='button';bt.innerHTML=c+'<em>'+n+'</em>';bt.setAttribute('aria-pressed',k?'false':'true');if(!k)bt.className='on';
