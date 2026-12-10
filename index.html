@@ -37,6 +37,12 @@ section{padding:0 20px}
 .cd.f .bub{margin-left:-40px}
 .pf{padding-top:70px}
 .pf h2{margin-bottom:44px}
+.cats{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:-18px auto 26px;padding:0 16px;max-width:920px}
+.cats button{background:#262633;color:#cfcfda;border:1px solid #3a3a4a;border-radius:99px;padding:9px 18px;font:600 14px/1 inherit;font-family:inherit;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.cats button em{font-style:normal;opacity:.6;margin-left:6px;font-weight:500}
+.cats button:hover{border-color:#6c63ff}
+.cats button.on{background:#6c63ff;border-color:#6c63ff;color:#fff}
+.tile .tg{position:absolute;left:10px;bottom:10px;z-index:1;max-width:calc(100% - 20px);background:#15151fd0;color:#fff;font-size:12px;font-weight:600;padding:5px 10px;border-radius:99px;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 main{max-width:1280px;margin:auto;padding:0 8px}
 .mq{position:relative;overflow:hidden;padding:14px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
 .mqs{max-width:none;padding:0}
@@ -67,7 +73,7 @@ footer a{color:#c6c1e1}
 .next{right:max(8px,2vw);top:50%;margin-top:-22px}
 .x{right:14px;top:14px}
 @media(max-width:1000px){.cd.f{display:none}}
-@media(max-width:700px){.panels{grid-template-columns:1fr;height:auto}.pn{height:340px}.mqs .tile{width:150px;margin-right:10px;border-radius:14px}.cards{flex-direction:column;align-items:center}#layer video{max-width:100vw;height:min(82vh,calc(100vw*16/9))}.nav{top:auto;bottom:14px;margin:0}.prev{left:24%}.next{right:24%}}
+@media(max-width:700px){.panels{grid-template-columns:1fr;height:auto}.pn{height:340px}.mqs .tile{width:150px;margin-right:10px;border-radius:14px}.tile .tg{font-size:10px;padding:4px 8px;left:7px;bottom:7px}.cats button{padding:8px 13px;font-size:13px}.cards{flex-direction:column;align-items:center}#layer video{max-width:100vw;height:min(82vh,calc(100vw*16/9))}.nav{top:auto;bottom:14px;margin:0}.prev{left:24%}.next{right:24%}}
 
 html{background:#15151f;scroll-behavior:smooth}
 body{background:transparent;position:relative}
@@ -130,7 +136,7 @@ h2 em{font-style:normal;color:#6c63ff;padding:0 .02em}h1,h2,h3,p{word-break:keep
 <section class="big"><h2 class="rv">첫 장면에서<br><em>멈추게</em></h2></section>
 <p class="sub rv" style="margin:0 0 20px">채널 톤에 맞춰 컷과 자막을 정리합니다.</p>
 <div class="line"></div>
-<section class="pf" id="pf"><p class="lab rv">Portfolio</p><h2 class="rv">요청에 맞춰 만든 영상들</h2><main class="mqs"><div class="mq"><div class="rw"><div class="tk"></div></div></div><div class="mq"><div class="rw rev"><div class="tk"></div></div></div></main></section>
+<section class="pf" id="pf"><p class="lab rv">Portfolio</p><h2 class="rv">요청에 맞춰 만든 영상들</h2><div class="cats rv" role="group" aria-label="카테고리"></div><main class="mqs"><div class="mq"><div class="rw"><div class="tk"></div></div></div><div class="mq"><div class="rw rev"><div class="tk"></div></div></div></main></section>
 <footer><a href="mailto:koeditslab@gmail.com">koeditslab@gmail.com</a></footer>
 <div id="layer" aria-modal="true" role="dialog" aria-label="영상 재생"><button class="x" aria-label="닫기">×</button><button class="nav prev" aria-label="이전">‹</button><video playsinline controls></video><button class="nav next" aria-label="다음">›</button></div>
 <script src="works/works.js"></script>
@@ -139,16 +145,19 @@ h2 em{font-style:normal;color:#6c63ff;padding:0 .02em}h1,h2,h3,p{word-break:keep
 (()=>{'use strict';
 const S=(window.WORKS||[]),C=(window.CHANNEL||[]);
 // 쇼츠 s, 채널 c 를 섞어 배치 (같은 쇼핑 쇼츠 s0~s2는 멀리 떨어뜨림)
-const pat=['c0','s0','c1','c2','s3','c3','s1','c4','s4','c5','c6','s2','s5','c7','c8','c9','c10','c11'];
+C.forEach(w=>{w.cat=w.cat||'브이로그·채널 운영'});
+const pat=['c0','s0','s6','c1','c2','s3','c3','s7','s1','c4','s4','c5','c6','s2','s5','c7','c8','c9','c10','c11'];
 let list=pat.map(k=>(k[0]==='s'?S:C)[+k.slice(1)]).filter(Boolean);
 const used=new Set(list);C.concat(S).forEach(w=>{if(!used.has(w))list.push(w)});
+const ALL=list;
 const layer=document.getElementById('layer'),vid=layer.querySelector('video');
 let cur=0;
 const tks=[...document.querySelectorAll('.tk')];
 const rows=[];
-tks.forEach((tk,r)=>{const mine=list.map((w,i)=>[w,i]).filter(x=>x[1]%2===r);const rw=tk.parentNode;
+tks.forEach((tk,r)=>{const sel=()=>{const one=list.length<6;return list.map((w,i)=>[w,i]).filter(x=>one?r===0:x[1]%2===r)};let mine=sel();const rw=tk.parentNode;
 const mk=(w,i,k)=>{const b=document.createElement('button');b.className='tile';b.type='button';b.draggable=false;b.setAttribute('aria-label','영상 '+(i+1)+' 재생');
 b.style.backgroundImage='url(works/'+w.file+'.jpg)';b.style.backgroundSize='cover';
+const g=document.createElement('span');g.className='tg';g.textContent=w.cat;b.append(g);
 if(k)b.setAttribute('aria-hidden','true'),b.tabIndex=-1;
 const p=document.createElement('i');b.append(p);b.onclick=()=>show(i);
 let pv=null;
@@ -156,7 +165,7 @@ b.addEventListener('mouseenter',()=>{if(!matchMedia('(hover:hover)').matches)ret
 b.addEventListener('mouseleave',()=>{R.hov=false;b.classList.remove('hv');if(pv){pv.pause();pv.remove();pv=null;}});
 return b;};
 const R={x:0,W:1,dir:r?1:-1,hov:false,f:1,vel:0,drag:false,resume:0};rows.push(R);
-function build(){tk.textContent='';const base=[];mine.forEach(([w,i])=>{const b=mk(w,i,0);tk.append(b);base.push(b);});
+function build(){mine=sel();rw.parentNode.style.display=mine.length?'':'none';tk.textContent='';if(!mine.length){R.W=1;R.x=0;return;}const base=[];mine.forEach(([w,i])=>{const b=mk(w,i,0);tk.append(b);base.push(b);});
 R.W=tk.scrollWidth||1;const n=Math.max(2,Math.ceil(2*rw.clientWidth/R.W)+1);
 for(let k=1;k<n;k++)mine.forEach(([w,i])=>tk.append(mk(w,i,1)));
 R.W=base.length?base[base.length-1].offsetLeft+base[base.length-1].offsetWidth+parseFloat(getComputedStyle(base[0]).marginRight||0)-base[0].offsetLeft:R.W;
@@ -186,6 +195,12 @@ R.x=R.wrap(R.x,R.W);R.tk.style.transform='translate3d('+R.x+'px,0,0)';});
 requestAnimationFrame(tick);}
 requestAnimationFrame(tick);
 let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>rows.forEach(R=>R.build()),200);});
+// 카테고리 버튼
+const ORDER=['쇼핑·제품 리뷰','연예인·예능 하이라이트','정보·랭킹','썰·스토리','브이로그·채널 운영'];
+const cats=[...new Set(ALL.map(w=>w.cat))].sort((a,b)=>{const x=ORDER.indexOf(a),y=ORDER.indexOf(b);return(x<0?99:x)-(y<0?99:y)});
+const bar=document.querySelector('.cats');
+['전체'].concat(cats).forEach((c,k)=>{const n=k?ALL.filter(w=>w.cat===c).length:ALL.length;const bt=document.createElement('button');bt.type='button';bt.innerHTML=c+'<em>'+n+'</em>';bt.setAttribute('aria-pressed',k?'false':'true');if(!k)bt.className='on';
+bt.onclick=()=>{list=k?ALL.filter(w=>w.cat===c):ALL;bar.querySelectorAll('button').forEach(x=>{x.className='';x.setAttribute('aria-pressed','false')});bt.className='on';bt.setAttribute('aria-pressed','true');rows.forEach(R=>{R.x=0;R.vel=0;R.build()});};bar.append(bt);});
 function show(i){cur=(i+list.length)%list.length;const f='works/'+list[cur].file;vid.poster=f+'.jpg';vid.src=f+'.mp4';vid.muted=false;vid.volume=1;layer.classList.add('on');document.body.classList.add('open');vid.play().catch(()=>{});}
 function hide(){layer.classList.remove('on');document.body.classList.remove('open');vid.pause();vid.removeAttribute('src');vid.load();}
 layer.addEventListener('click',e=>{if(e.target===layer)hide();});
