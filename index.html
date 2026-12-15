@@ -7,19 +7,19 @@
 <meta name="description" content="채널에 맞춰 편집해요. 숏폼·롱폼 작업물과 문의.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
-:root{--bg:#0E0E10;--fg:#F2EFEA;--sub:#8E8C88;--card:#17171A;--line:#26262A;--pt:#FF6A3D;--r:14px}
+:root{--bg:#0E0E10;--fg:#F2EFEA;--sub:#8E8C88;--card:#17171A;--line:#26262A;--pt:#24566E;--pt2:#7FB2CC;--r:14px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{background:var(--bg);color:var(--fg);font-family:Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .wrap{max-width:1280px;margin:0 auto;padding:0 32px}
-.lbl{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--pt)}
+.lbl{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--pt2)}
 h1,h2,h3{font-weight:800;letter-spacing:-.03em;line-height:1.12}
 .btn{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 28px;border-radius:999px;font-weight:700;font-size:16px;border:1px solid var(--pt);transition:opacity .2s}
-.btn.fill{background:var(--pt);color:#0E0E10}
+.btn.fill{background:var(--pt);color:#F2EFEA}
 .btn.line{color:var(--fg);border-color:var(--line)}
-.btn.line:hover{border-color:var(--pt)}
+.btn.line:hover{border-color:var(--pt2)}
 .btn.fill:hover{opacity:.88}
 
 /* 상단 바 */
@@ -36,7 +36,7 @@ h1,h2,h3{font-weight:800;letter-spacing:-.03em;line-height:1.12}
 .dd .menu .in{background:#17171A;border:1px solid var(--line);border-radius:14px;padding:8px;min-width:170px;display:flex;flex-direction:column}
 .dd .menu button{height:42px;padding:0 14px;text-align:left;border-radius:8px;color:var(--sub);font-weight:600;font-size:15px;white-space:nowrap}
 .dd .menu button:hover,.dd .menu button.on{color:var(--fg);background:rgba(255,255,255,.07)}
-.dd .menu button.on{color:var(--pt)}
+.dd .menu button.on{color:var(--pt2)}
 .dd.open .menu{display:block}
 @media(hover:hover){.dd:hover .menu{display:block}}
 .bar .lbl{color:var(--fg)}
@@ -53,7 +53,7 @@ h1,h2,h3{font-weight:800;letter-spacing:-.03em;line-height:1.12}
 .hero .cta{display:flex;gap:12px;flex-wrap:wrap}
 .phones{display:flex;justify-content:center;align-items:center;gap:0;--h:min(72vh,680px)}
 .ph{position:relative;flex:none;height:var(--h);aspect-ratio:9/16;border-radius:var(--r);overflow:hidden;background:var(--card);border:1px solid var(--line);cursor:pointer;transition:border-color .2s}
-.ph:hover{border-color:var(--pt)}
+.ph:hover{border-color:var(--pt2)}
 .ph:nth-child(1),.ph:nth-child(3){height:calc(var(--h)*.85);transform:translateY(7%)}
 .ph:nth-child(1){margin-right:-56px;z-index:1}.ph:nth-child(3){margin-left:-56px;z-index:1}
 .ph:nth-child(2){z-index:2}
@@ -80,7 +80,7 @@ section.s h2{font-size:56px;margin:14px 0 36px}
 .th{position:relative;aspect-ratio:9/16;border-radius:var(--r);overflow:hidden;background:var(--card);border:1px solid var(--line);transition:transform .35s,border-color .2s}
 .card.lf .th{aspect-ratio:16/9}
 .th img,.th video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.card:hover .th{transform:scale(1.02);border-color:var(--pt)}
+.card:hover .th{transform:scale(1.02);border-color:var(--pt2)}
 .card h3{font-size:18px;margin:14px 0 4px;letter-spacing:-.02em}
 .card p{font-size:14px;color:var(--sub)}
 .dur{position:absolute;right:10px;bottom:10px;background:rgba(14,14,16,.7);padding:2px 8px;border-radius:6px;font-size:12px;font-weight:600}
@@ -88,7 +88,7 @@ section.s h2{font-size:56px;margin:14px 0 36px}
 /* 진행 */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .step{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:36px 32px}
-.step b{display:block;font-size:56px;font-weight:800;letter-spacing:-.03em;color:var(--pt);line-height:1;margin-bottom:28px}
+.step b{display:block;font-size:56px;font-weight:800;letter-spacing:-.03em;color:var(--pt2);line-height:1;margin-bottom:28px}
 .step h3{font-size:24px;margin-bottom:10px}
 .step p{color:var(--sub);font-size:16px}
 
@@ -111,7 +111,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--sub);fon
 #lay.on{display:flex}
 #lay video{max-width:100%;max-height:100%;width:auto;height:auto;outline:0}
 #lay .x,#lay .nv{position:absolute;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.12);font-size:22px;display:flex;align-items:center;justify-content:center}
-#lay .x:hover,#lay .nv:hover{background:var(--pt);color:#0E0E10}
+#lay .x:hover,#lay .nv:hover{background:var(--pt);color:#F2EFEA}
 #lay .x{top:18px;right:18px}
 #lay .nv{top:50%;margin-top:-24px}
 #lay .pv{left:18px}#lay .nx{right:18px}
