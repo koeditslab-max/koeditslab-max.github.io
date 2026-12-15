@@ -5,9 +5,9 @@
    kind: 'long' 이면 롱폼 탭의 16:9 타일로 표시됩니다. 기본은 숏폼.
    pick: true 면 첫 화면 타임라인 위 3대 화면에 나옵니다 (3개까지) */
 window.WORKS = [
-  { file: "01-lint",     title: "보풀제거기",           cat: "쇼핑·제품 리뷰", sec: 21, hook: "버리려던 니트를 이거 하나로 살렸어요", note: "1인칭 손해담 훅, 위 고정 제목 2줄", pick: true },
-  { file: "02-mold",     title: "곰팡이 제거 젤",        cat: "쇼핑·제품 리뷰", sec: 23, hook: "이거 모르고 실리콘 다 뜯을 뻔했어요", note: "비포·애프터 강조, 컷마다 효과음", pick: true },
-  { file: "03-scrubber", title: "무선 전동 욕실청소기",   cat: "쇼핑·제품 리뷰", sec: 22, hook: "이거 모르고 허리 나갈 뻔했어요", note: "문제에서 해결로 빠른 전개", pick: true },
+  { file: "01-lint", hide: true,     title: "보풀제거기",           cat: "쇼핑·제품 리뷰", sec: 21, hook: "버리려던 니트를 이거 하나로 살렸어요", note: "1인칭 손해담 훅, 위 고정 제목 2줄", pick: true },
+  { file: "02-mold", hide: true,     title: "곰팡이 제거 젤",        cat: "쇼핑·제품 리뷰", sec: 23, hook: "이거 모르고 실리콘 다 뜯을 뻔했어요", note: "비포·애프터 강조, 컷마다 효과음", pick: true },
+  { file: "03-scrubber", hide: true, title: "무선 전동 욕실청소기",   cat: "쇼핑·제품 리뷰", sec: 22, hook: "이거 모르고 허리 나갈 뻔했어요", note: "문제에서 해결로 빠른 전개", pick: true },
   { file: "04-coffee",   title: "커피 마시는 시간",       cat: "정보·썰",     sec: 20, hook: "커피, 일어나자마자 마시면 손해예요", note: "정보형, 숫자와 시간 강조 자막" },
   { file: "05-cat",      title: "새벽 4시의 고양이",      cat: "정보·썰",     sec: 19, hook: "새벽마다 저를 깨우던 고양이가 있었어요", note: "썰·스토리텔링, 감정선 따라 BGM 전환" },
   { file: "06-travel",   title: "겨울 여행지 TOP3",       cat: "정보·썰",     sec: 20, hook: "겨울 여행 고민이면 이것만 보세요", note: "랭킹형, 순위 카드 전환" },
