@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MANPA Studio — 포트폴리오</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#17181A;--ink:#F1EFE9;--accent:#24566E;--gray:#9a9aa8}
 *{box-sizing:border-box}
@@ -11,9 +12,6 @@ h2{margin:0;font-size:clamp(24px,2.6vw,34px);font-weight:700;letter-spacing:-1px
 .sub{color:var(--gray);font-size:13px;line-height:1.6;margin:22px 0 0}
 section{padding:0 20px}
 .ov{padding-top:120px}
-.line{width:0;height:110px;margin:0 auto;border-left:2px dotted #24566E;position:relative;opacity:.8}
-.line:after{content:"";position:absolute;left:-5px;bottom:-5px;width:8px;height:8px;border-radius:50%;background:#24566E}
-.line.a{margin-top:70px;margin-bottom:60px}
 .bg{padding:0}
 .bg h2{margin-bottom:56px}
 .panels{display:grid;grid-template-columns:repeat(3,1fr);height:min(52vw,640px)}
@@ -112,21 +110,16 @@ h2 em{font-style:normal;color:#24566E;padding:0 .02em}h1,h2,h3,p{word-break:keep
 .pts h3 em{font-style:normal;color:#24566E;letter-spacing:0;padding:0 .03em}
 .pts p{margin:14px 0 0;color:var(--gray);font-size:15px;line-height:1.6}
 .st{padding-top:60px}
-.line{height:130px;border-left:0;background:none;opacity:1}
-.line svg{position:absolute;left:-1px;top:0;width:2px;height:100%;overflow:visible}
-.line:after{opacity:var(--d,0)}
 .rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
 .rv.in,.nojs .rv{opacity:1;transform:none}
 .tile{background:#22232f center/cover no-repeat}
 .tile img{display:none}
 @media(max-width:700px){.pts{grid-template-columns:1fr;gap:40px;text-align:center}.big h2{letter-spacing:-2px}}
-#go{position:fixed;right:20px;top:16px;z-index:6;background:#24566E;color:#F1EFE9;border:0;border-radius:99px;padding:14px 26px;font-size:16px;font-weight:700;font-family:inherit;cursor:pointer;box-shadow:0 6px 20px #24566E66,0 2px 8px #0006;transition:opacity .35s,transform .35s}
-#go.off{}.hb{display:inline-block;margin-top:34px;background:#24566E;color:#F1EFE9;text-decoration:none;border-radius:99px;padding:18px 38px;font-size:18px;font-weight:800;box-shadow:0 8px 28px #24566E66}.hb:hover{transform:translateY(-2px)}
-@media(max-width:700px){#go{right:12px;top:12px;padding:11px 18px;font-size:14px}.hb{padding:15px 30px;font-size:16px}}
+.hb{display:inline-block;margin-top:34px;background:#24566E;color:#F1EFE9;text-decoration:none;border-radius:99px;padding:18px 38px;font-size:18px;font-weight:800;box-shadow:0 8px 28px #24566E66}.hb:hover{transform:translateY(-2px)}
+@media(max-width:700px){.hb{padding:15px 30px;font-size:16px}}
 
 .wordmark{position:absolute;top:22px;left:24px;font-size:20px;font-weight:800;color:var(--ink);text-decoration:none;letter-spacing:.02em}
 .lab,h2 em,.pts h3 em,.st h2 span{color:var(--ink)}
-.line:after{background:#C5D94B}
 .subcats button.on{background:#17181A;color:#C5D94B;border-color:#24566E}
 .long-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;max-width:1280px;margin:auto;text-align:left}
 .long-grid[hidden],.about[hidden],.mqs[hidden]{display:none}
@@ -138,11 +131,37 @@ h2 em{font-style:normal;color:#24566E;padding:0 .02em}h1,h2,h3,p{word-break:keep
 .about{max-width:840px;margin:auto;text-align:left;line-height:1.8}
 .about h3{font-size:28px;margin-top:0}.about a{color:var(--ink)}.about li{margin:10px 0}
 @media(max-width:700px){.long-grid{grid-template-columns:1fr}.wordmark{left:16px;top:22px;font-size:17px}}
+
+/* Stage 3: approved MANPA direction */
+:root{--bar-height:64px}
+html{scroll-padding-top:var(--bar-height)}
+.topbar{position:fixed;inset:0 0 auto;z-index:9;min-height:64px;padding:10px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;background:#17181ae6;backdrop-filter:blur(18px);border-bottom:1px solid #f1efe924}
+.topbar .wordmark{position:static;white-space:nowrap;font-size:20px}
+.topbar .cats{margin:0;padding:0;gap:10px;max-width:none;flex-wrap:nowrap}
+.topbar .cats>button,.topbar .short-menu>button{font-size:20px;padding:10px 20px;background:transparent;border-color:transparent;border-radius:8px}
+.topbar .cats button.on{color:#C5D94B;background:#24566e40}
+.topbar .cats button:hover{border-color:#24566E}
+.topbar .subcats{padding-top:12px}
+.ov{padding-top:140px;overflow:hidden}
+.lab,.lab.w{font-size:12px;letter-spacing:.24em;font-weight:900;text-transform:uppercase;color:#C5D94B}
+.brand-wave{background:currentColor;mask:url('works/brand/wave.svg') center/100% 100% no-repeat;-webkit-mask:url('works/brand/wave.svg') center/100% 100% no-repeat;width:100%;aspect-ratio:8/1}
+.hero-wave{width:100vw;margin:28px 0 0 -20px;color:#F1EFE9;opacity:.85;animation:draw-wave 1.6s ease-out both}
+@keyframes draw-wave{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+.line{width:clamp(160px,22vw,240px);height:12px;margin:72px auto;background:#24566E;mask:url('works/brand/bamboo.svg') center/contain no-repeat;-webkit-mask:url('works/brand/bamboo.svg') center/contain no-repeat}
+.line:after{content:none}
+#bgfx i{background:radial-gradient(ellipse,#24566E28,#24566E00 70%)}
+#bgfx:after{content:none}
+body:after{content:"";position:fixed;inset:0;z-index:8;pointer-events:none;opacity:.05;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='paper'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.35 .8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paper)' opacity='.8'/%3E%3C/svg%3E")}
+.about{background:#F1EFE9;color:#17181A;border-radius:18px;padding:36px 44px}
+.about .brand-wave{max-width:300px;margin-bottom:28px}
+.about a{color:#17181A;overflow-wrap:anywhere}.about .closing{font-size:20px;margin-top:32px}.about .closing a{font-size:16px}
+.brand-story{font-family:'Noto Serif KR',serif;font-size:13px;line-height:1.8;color:#f1efe9b3;margin:80px 20px 0}
+@media(max-width:700px){:root{--bar-height:112px}.topbar{min-height:112px;flex-direction:column;gap:8px;padding:12px 16px}.topbar .cats>button,.topbar .short-menu>button{font-size:18px;padding:8px 18px}.ov{padding-top:160px}.about{padding:24px}.brand-story{font-size:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero-wave{animation:none;clip-path:none}.rv{opacity:1;transform:none;transition:none}#bgfx i{animation:none}}
 </style></head><body>
-<a class="wordmark" href="#">MANPA Studio</a>
-<div id="bgfx"><i></i><i></i><i></i></div><button id="tg" type="button">배경: 빛 번짐</button>
-<button id="go" type="button" aria-label="Portfolio로 이동">포트폴리오 보기 ↓</button>
-<section class="ov rv"><p class="lab">Overview</p><h2>안녕하세요,<br><em>목적에 맞는 영상</em>을 편집합니다.</h2><p class="sub">숏폼부터 롱폼까지, 요청에 맞춰 만듭니다.<br>아래 작업물을 보시고 결이 맞는지 먼저 판단해 주세요.</p><a class="hb" href="#pf">포트폴리오 보기 ↓</a></section>
+<header class="topbar"><a class="wordmark" href="#">MANPA Studio</a><nav class="cats" aria-label="포트폴리오 카테고리"></nav></header>
+<div id="bgfx"><i></i><i></i><i></i></div><button id="tg" type="button">배경: 먹 번짐</button>
+<section class="ov rv"><p class="lab">Overview</p><h2>안녕하세요,<br><em>만파 스튜디오</em>예요.</h2><div class="brand-wave hero-wave" aria-hidden="true"></div><p class="sub">숏폼부터 롱폼까지, 원하시는 방향에 맞춰 편집해요.<br>아래 영상들 보시고 결이 맞는지 편하게 봐 주세요.</p><a class="hb" href="#pf">포트폴리오 보기 ↓</a></section>
 <div class="line a"></div>
 <section class="bg"><p class="lab rv">About</p><h2 class="rv">하나의 영상이 된 이야기</h2>
 <div class="panels">
@@ -151,30 +170,31 @@ h2 em{font-style:normal;color:#24566E;padding:0 .02em}h1,h2,h3,p{word-break:keep
 <div class="pn"><video src="works/panel-3.mp4" poster="works/panel-3.jpg" muted autoplay loop playsinline preload="auto"></video><span class="chip">채널 영상</span><b>채널 분위기에<br>맞춘 일정한<br>템포와 톤</b></div>
 </div></section>
 <div class="line"></div>
-<section class="st"><p class="lab w rv">Points</p><h2 class="rv">함께 일할 때,<br><em>이렇게</em> 합니다</h2>
+<section class="st"><p class="lab w rv">Points</p><h2 class="rv">같이 작업하면<br><em>이렇게</em> 해요</h2>
 <div class="pts">
-<div class="rv"><h3>작업물로 <em>결</em>을 먼저</h3><p>영상을 보시고 결이 맞는지 판단해 주세요.</p></div>
-<div class="rv"><h3>약속한 <em>날짜</em>에 납품</h3><p>일정이 빠듯하면 미리 말씀드립니다.</p></div>
-<div class="rv"><h3><em>수정</em>은 빠르게 반영</h3><p>요청 사항은 꼼꼼히 정리해 바로 맞춥니다.</p></div>
-<div class="rv"><h3><em>레퍼런스</em>를 먼저 듣고</h3><p>원하는 느낌과 채널 톤을 듣고 시작합니다.</p></div>
+<div class="rv"><h3>영상으로 <em>결</em>부터</h3><p>먼저 보시고, 맞으면 그때 얘기해요.</p></div>
+<div class="rv"><h3><em>날짜</em>는 꼭 지켜요</h3><p>빠듯하면 미리 말씀드릴게요.</p></div>
+<div class="rv"><h3><em>수정</em>은 빠르게</h3><p>말씀하신 건 정리해서 바로 반영해요.</p></div>
+<div class="rv"><h3><em>레퍼런스</em>부터 들어요</h3><p>원하는 느낌이랑 채널 톤부터 맞춰요.</p></div>
 </div></section>
 <section class="big"><h2 class="rv">첫 장면에서<br><em>멈추게</em></h2></section>
-<p class="sub rv" style="margin:0 0 20px">채널 톤에 맞춰 컷과 자막을 정리합니다.</p>
+<p class="sub rv" style="margin:0 0 20px">채널 톤에 맞춰 컷과 자막을 정리해요.</p>
 <div class="line"></div>
-<section class="pf" id="pf"><p class="lab rv">Portfolio</p><h2 class="rv">요청에 맞춰 만든 영상들</h2><div class="cats rv" role="group" aria-label="카테고리"></div><main class="mqs"><div class="mq"><div class="rw"><div class="tk"></div></div></div><div class="mq"><div class="rw rev"><div class="tk"></div></div></div></main>
+<section class="pf" id="pf"><p class="lab rv">Portfolio</p><h2 class="rv">이런 영상들 만들었어요</h2><main class="mqs"><div class="mq"><div class="rw"><div class="tk"></div></div></div><div class="mq"><div class="rw rev"><div class="tk"></div></div></div></main>
 <div class="long-grid" hidden aria-label="롱폼 작업물"></div>
 <article class="about" hidden>
-<h3>만파 스튜디오</h3>
-<p>영상 편집을 하는 사람이지만, 그 전에 사업과 마케팅을 해 온 사람입니다.</p>
-<p>직접 사업을 운영하고 마케팅·광고를 기획하며, 콘텐츠가 실제로 어떻게 사람을 움직이는지 현장에서 배웠습니다. 그래서 편집할 때도 "예쁜 영상"보다 "목적에 맞는 영상"을 먼저 생각합니다.</p>
-<h4>할 수 있는 일</h4>
-<ul><li>숏폼 편집 — 쇼핑·제품 리뷰, 예능 하이라이트, 정보·썰, 해외 영상 재구성</li>
-<li>롱폼 편집 — 시승기·리뷰 같은 채널 영상</li>
-<li>기획과 원고 — 콘텐츠 기획, 대본·원고 작성과 검수</li>
-<li>마케팅 관점 — 광고·바이럴 기획 경험으로 목적에 맞는 구성 제안</li></ul>
-<p>일하는 방식: 요청을 먼저 정확히 파악하고, 빠르게 대응합니다.</p>
-<p>연락: <a href="mailto:koeditslab@gmail.com">koeditslab@gmail.com</a></p>
+<div class="brand-wave" aria-hidden="true"></div>
+<h3>만파 스튜디오예요</h3>
+<p>편집만 해 온 건 아니에요. 사업도 직접 꾸려 보고, 마케팅이랑 광고도 기획해 봤어요. 그래서 영상이 예쁜 것보다 보는 사람이 실제로 움직이는지가 더 궁금해요.</p>
+<p>그래서 시작할 때 늘 먼저 여쭤봐요. "이 영상으로 뭘 얻고 싶으세요?"</p>
+<h4>이런 걸 해요</h4>
+<ul><li>숏폼 — 쇼핑·제품 리뷰, 예능 하이라이트, 정보·썰, 해외 영상 재구성</li>
+<li>롱폼 — 시승기나 리뷰 같은 채널 영상</li>
+<li>기획·대본 — 뭘 담을지부터 같이 짜요</li>
+<li>마케팅 쪽 시선 — 광고·바이럴 경험으로 목적에 맞는 구성을 제안해요</li></ul>
+<p class="closing">거친 물결은 저희가 받을게요.<br><a href="mailto:koeditslab@gmail.com">편하게 연락 주세요 → koeditslab@gmail.com</a></p>
 </article></section>
+<p class="brand-story">만파식적(萬波息笛) — 만 가지 물결을 잠재우는 피리에서 따온 이름이에요.</p>
 <footer><a href="mailto:koeditslab@gmail.com">koeditslab@gmail.com</a></footer>
 <div id="layer" aria-modal="true" role="dialog" aria-label="영상 재생"><button class="x" aria-label="닫기">×</button><button class="nav prev" aria-label="이전">‹</button><video playsinline controls preload="none"></video><button class="nav next" aria-label="다음">›</button></div>
 <script src="works/works.js"></script>
@@ -250,7 +270,7 @@ requestAnimationFrame(tick);
 let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>rows.forEach(R=>R.build()),200);});
 // 큰 탭과 숏폼 하위 목록
 const bar=document.querySelector('.cats');
-bar.innerHTML='<div class="short-menu"><button type="button" class="on" aria-pressed="true" aria-expanded="false" aria-controls="short-categories">숏폼</button><div id="short-categories" class="subcats" role="group" aria-label="숏폼 카테고리" hidden></div></div><button type="button" aria-pressed="false">롱폼</button><button type="button" aria-pressed="false">소개</button>';
+bar.innerHTML='<div class="short-menu"><button type="button" class="on" aria-pressed="true" aria-expanded="false" aria-controls="short-categories">숏폼▾</button><div id="short-categories" class="subcats" role="group" aria-label="숏폼 카테고리" hidden></div></div><button type="button" aria-pressed="false">롱폼</button><button type="button" aria-pressed="false">소개</button>';
 const group=bar.querySelector('.short-menu'),short=group.querySelector('button'),menu=group.querySelector('.subcats'),long=group.nextElementSibling,about=bar.lastElementChild;
 const empty=document.createElement('p');empty.className='empty';empty.textContent='준비 중';empty.hidden=true;document.querySelector('.mqs').append(empty);
 const grid=document.querySelector('.long-grid'),bio=document.querySelector('.about'),marquee=document.querySelector('.mqs');
@@ -265,18 +285,19 @@ function buildLong(){
  });
 }
 function expand(open){menu.hidden=!open;short.setAttribute('aria-expanded',String(open));}
+function scrollPortfolio(){document.getElementById('pf').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});}
 function choose(kind,cat=activeCat){
  activeKind=kind;activeCat=cat;list=select(kind,cat);
  [short,long,about].forEach((bt,i)=>{const on=['short','long','about'][i]===kind;bt.classList.toggle('on',on);bt.setAttribute('aria-pressed',String(on));});
  menu.querySelectorAll('button').forEach(bt=>{const on=bt.textContent===cat;bt.classList.toggle('on',on);bt.setAttribute('aria-pressed',String(on));});
  marquee.hidden=kind!=='short';grid.hidden=kind!=='long';bio.hidden=kind!=='about';
  grid.textContent='';if(kind==='long')buildLong();
- rows.forEach(R=>{R.x=0;R.vel=0;R.build()});empty.hidden=kind!=='short'||list.length>0;expand(false);
+ rows.forEach(R=>{R.x=0;R.vel=0;R.build()});empty.hidden=kind!=='short'||list.length>0;expand(false);scrollPortfolio();
 }
 ORDER.forEach(c=>{const bt=document.createElement('button');bt.type='button';bt.textContent=c;bt.classList.toggle('on',c===activeCat);bt.setAttribute('aria-pressed',String(c===activeCat));bt.onclick=()=>{choose('short',c);short.focus();};menu.append(bt);});
 group.addEventListener('mouseenter',()=>{if(matchMedia('(hover:hover)').matches)expand(true)});
 group.addEventListener('mouseleave',()=>{if(matchMedia('(hover:hover)').matches)expand(false)});
-short.onclick=()=>{const open=menu.hidden;if(activeKind!=='short')choose('short');expand(open)};
+short.onclick=()=>{const open=menu.hidden;if(activeKind!=='short')choose('short');else scrollPortfolio();expand(open)};
 long.onclick=()=>choose('long');
 about.onclick=()=>choose('about');
 bar.addEventListener('keydown',e=>{if(e.key==='Escape'){expand(false);short.focus()}else if(e.target===short&&e.key==='ArrowDown'){e.preventDefault();expand(true);menu.querySelector('button').focus()}});
@@ -294,18 +315,11 @@ addEventListener('keydown',e=>{if(!layer.classList.contains('on'))return;if(e.ke
 <script>
 (()=>{
 const bd=document.body,tg=document.getElementById('tg');
-tg.onclick=()=>{bd.classList.toggle('flat');tg.textContent=bd.classList.contains('flat')?'배경: 단색':'배경: 빛 번짐'};
+tg.onclick=()=>{bd.classList.toggle('flat');tg.textContent=bd.classList.contains('flat')?'배경: 단색':'배경: 먹 번짐'};
 const headless=/HeadlessChrome/.test(navigator.userAgent)||navigator.webdriver||!('IntersectionObserver' in window);
 const rv=[...document.querySelectorAll('.rv')];
 if(headless){rv.forEach(e=>{e.style.transition='none';e.classList.add('in')})}
 else{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});rv.forEach(e=>io.observe(e));}
-const lines=[...document.querySelectorAll('.line')];
-lines.forEach(l=>{l.innerHTML='<svg><line x1="1" y1="0" x2="1" y2="100%" stroke="#C5D94B" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round" pathLength="100"/></svg>'});
-function up(){const h=innerHeight;lines.forEach(l=>{const r=l.getBoundingClientRect();let p=headless?1:(h*.85-r.top)/(r.height+h*.25);p=Math.max(0,Math.min(1,p));l.firstChild.firstChild.style.clipPath='inset(0 0 '+(100-p*100)+'% 0)';l.style.setProperty('--d',p>.98?1:0)})}
-addEventListener('scroll',up,{passive:true});addEventListener('resize',up);up();
-const go=document.getElementById('go'),pf=document.getElementById('pf');
-go.onclick=()=>pf.scrollIntoView({behavior:'smooth',block:'start'});
-if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>go.classList.toggle('off',e.isIntersecting))).observe(pf);
 document.querySelectorAll('.pn video').forEach(v=>{v.muted=true;v.play().catch(()=>{})});
 })();
 </script>
