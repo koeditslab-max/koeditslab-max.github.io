@@ -12,5 +12,11 @@ window.WORKS = [
   { file: "05-cat",      title: "새벽 4시의 고양이",      cat: "정보·썰",     sec: 19, hook: "새벽마다 저를 깨우던 고양이가 있었어요", note: "썰·스토리텔링, 감정선 따라 BGM 전환" },
   { file: "06-travel",   title: "겨울 여행지 TOP3",       cat: "정보·썰",     sec: 20, hook: "겨울 여행 고민이면 이것만 보세요", note: "랭킹형, 순위 카드 전환" },
   { file: "07-chodan",   title: "쵸단의 아랫니 공격",     cat: "예능·하이라이트", sec: 38, hook: "쵸단의 아랫니 공격", note: "연예인 채널 하이라이트, 웃음 포인트 위주 컷" },
-  { file: "08-choihongman", title: "최홍만 vs 쯔양",     cat: "예능·하이라이트", sec: 44, hook: "최홍만 vs 쯔양 식비 천만원 대결", note: "예능 하이라이트, 대결 구도 강조" }
+  { file: "08-choihongman", title: "최홍만 vs 쯔양",     cat: "예능·하이라이트", sec: 44, hook: "최홍만 vs 쯔양 식비 천만원 대결", note: "예능 하이라이트, 대결 구도 강조" },
+  { file: "09-thanks", title: "고마움을 모르는 사람 구분법", cat: "정보·썰", sec: 54 },
+  { file: "lf-01", title: "BMW 118d 시승기", kind: "long", sec: 587 },
+  { file: "lf-02", title: "첫차로 좋은 BMW 고르기", kind: "long", sec: 714 },
+  { file: "lf-03", title: "왁스별 사용법과 차이", kind: "long", sec: 428 },
+  { file: "lf-04", title: "BMW 530i 전시장 리뷰", kind: "long", sec: 552 },
+  { file: "lf-05", title: "BMW 530i 시승기", kind: "long", sec: 542 }
 ];
